@@ -74,12 +74,12 @@ async function sendDashboardHtml(res) {
   }
 }
 
-app.get('/', requireAuth, (req, res) => {
-  sendDashboardHtml(res);
+app.get('/', requireAuth, (req, res, next) => {
+  sendDashboardHtml(res).catch(next);
 });
 
-app.get('/dashboard', requireAuth, (req, res) => {
-  sendDashboardHtml(res);
+app.get('/dashboard', requireAuth, (req, res, next) => {
+  sendDashboardHtml(res).catch(next);
 });
 
 module.exports = app;

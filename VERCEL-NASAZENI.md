@@ -101,9 +101,18 @@ npx vercel --prod
 
 Po dokončení dostaneš URL typu `https://tvuj-projekt.vercel.app`.
 
+**Veřejná adresa projektu (produkce):** po nasazení ji najdeš v **Vercel → Project → Deployments** u zeleného **Production** (nebo **Settings → Domains**). Typicky `https://<název-projektu>.vercel.app`.
+
 ### 5) Ověření
 
 Otevři URL → přesměruje na přihlášení → po loginu se zobrazí dashboard (Chart.js stáhne z CDN).
+
+## Řešení: 502 Bad Gateway / „Application error“
+
+- Na Vercelu musí být v `api/index.js` **exportovaná přímo Express aplikace** (`module.exports = app`), ne obal přes `serverless-http` (ten je pro AWS Lambda a na Vercelu často končí **502**).
+- HTML soubory pro `fs.readFile` / `sendFile` musí být uvnitř balíčku funkce – v `vercel.json` je u `api/index.js` nastavené **`includeFiles`** pro dashboard a `login.html`.
+
+Po opravě v kódu udělej nový **deploy** (push na `main` nebo **Redeploy** v dashboardu).
 
 ## Poznámky
 
