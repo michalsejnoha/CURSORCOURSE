@@ -1,3 +1,6 @@
 node_modules/
 .env
 npm-debug.log*
+
+# Vercel CLI (obsahuje org/project ID – nepovinné v Gitu)
+.vercel/

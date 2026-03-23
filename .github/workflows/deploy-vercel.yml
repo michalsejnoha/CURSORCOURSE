@@ -1,0 +1,26 @@
+# Automatický deploy na Vercel po každém pushi do větve main.
+# Nutné secrets v repozitáři: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# (viz VERCEL-NASAZENI.md → sekce „GitHub Actions“)
+
+name: Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
