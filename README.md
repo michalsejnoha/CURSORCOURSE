@@ -17,7 +17,8 @@ Materiály z práce v Cursoru: čištění CSV feedbacku, interaktivní manažer
 | `app.js`, `server.js`, `api/index.js` | Express + přihlášení (cookie session), vstup pro Vercel |
 | `login.html` | Přihlašovací stránka |
 | `vercel.json` | Konfigurace pro [Vercel](https://vercel.com) |
-| `VERCEL-NASAZENI.md` | Návod nasazení na Vercel |
+| `.github/workflows/deploy-vercel.yml` | GitHub Actions – deploy na Vercel po pushi na `main` (po nastavení secrets) |
+| `VERCEL-NASAZENI.md` | Návod nasazení na Vercel + secrets pro Actions |
 | `clean_messy_feedback.ps1` | Čištění CSV → `messy-feedback.cleaned.csv` |
 
 ## Lokální dashboard bez serveru
@@ -54,6 +55,8 @@ git push -u origin main
 ```
 
 **Neposílej do Gitu hesla** – soubor `.env` je v `.gitignore`. Na Vercelu nastav `AUTH_USER`, `AUTH_PASS`, `SESSION_SECRET` jen v nastavení projektu.
+
+**Automatický deploy:** po přidání secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` na GitHubu (viz **`VERCEL-NASAZENI.md`**) stačí push na `main` a workflow nasadí produkci na Vercel.
 
 ## Licence / data
 
