@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Přihlášení – dashboard</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #2563eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px; width: 100%; max-width: 380px; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+    h1 { margin: 0 0 6px 0; font-size: 1.25rem; }
+    p { margin: 0 0 20px 0; color: var(--muted); font-size: 0.875rem; }
+    label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; margin-bottom: 14px; }
+    input:focus { outline: 2px solid rgba(37,99,235,0.25); border-color: var(--accent); }
+    button { width: 100%; padding: 10px 14px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button:hover { filter: brightness(1.05); }
+    .err { background: #fef2f2; color: #b91c1c; padding: 10px 12px; border-radius: 8px; font-size: 0.875rem; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Přihlášení</h1>
+    <p>Dashboard je chráněný heslem.</p>
+    <div id="errBox" class="err" style="display:none;">Nesprávné jméno nebo heslo.</div>
+    <form method="post" action="/login">
+      <label for="username">Uživatelské jméno</label>
+      <input id="username" name="username" type="text" autocomplete="username" required autofocus />
+      <label for="password">Heslo</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <button type="submit">Přihlásit se</button>
+    </form>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('error')) {
+      document.getElementById('errBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
